@@ -1,40 +1,12 @@
-
-langchain
-langchain-core
-langchain-community
-langchain-text-splitters
-
-# LLM Providers
-langchain-mistralai
-mistralai
-
-# Vector Database
-chromadb
-
-# Embedding Models
-sentence-transformers
-
-# Document Loaders
-pypdf
-unstructured
-beautifulsoup4
-lxml
-
-# Text Processing
-tiktoken
-
-# Environment Variables
-python-dotenv
-
-# Data Handling
-pandas
-numpy
-
-# Backend API
 fastapi
 uvicorn
 python-multipart
-
-# Utilities
-tqdm
-requests
+python-dotenv
+pydantic
+chromadb
+pypdf
+fastembed<0.10
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-groq
