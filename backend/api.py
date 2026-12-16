@@ -3,8 +3,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, UploadFile, File, HTTPException, Form
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from fastapi.responses import FileResponse , RedirectResponse
 
 from backend.rag import process_pdf, ask_question, clear_session
 from backend import database as db  # NEW
@@ -32,11 +31,9 @@ db.init_db()  # NEW
 
 
 @app.get("/")
+@app.get("/")
 def home():
-    return {
-        "message": "DocuMind Backend is running!",
-        "status": "success"
-    }
+    return RedirectResponse(url="/app/")
 
 
 # Upload PDF
