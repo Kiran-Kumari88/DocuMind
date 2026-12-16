@@ -1,4 +1,5 @@
-const API_URL = "http://127.0.0.1:8000";
+
+const API_URL = "https://documind-n7h7.onrender.com";
 
 // DOM Elements
 const fileInput = document.getElementById("fileInput");

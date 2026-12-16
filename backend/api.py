@@ -8,6 +8,7 @@ from pydantic import BaseModel
 
 from backend.rag import process_pdf, ask_question, clear_session
 from backend import database as db  # NEW
+from fastapi.staticfiles import StaticFiles
 
 
 app = FastAPI(
@@ -201,3 +202,4 @@ def get_chat(chat_id: str):
         raise HTTPException(status_code=404, detail="Chat not found.")
 
     return result
+app.mount("/app", StaticFiles(directory=BASE_DIR / "frontend", html=True), name="frontend")
