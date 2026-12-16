@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind - AI Document Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <span>DocuMind</span>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">＋ New Chat</button>
+        <div class="sidebar-section">
+            <p class="section-label">CHAT HISTORY</p>
+            <div id="historyList"></div>
+        </div>
+        <div class="sidebar-section">
+            <p class="section-label">YOUR DOCUMENTS</p>
+            <div id="documentList" class="document-list">
+                <p class="empty-docs">No documents uploaded yet</p>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>AI Engine Active</span>
+            </div>
+            <p>Powered by Groq + LangChain</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Document Assistant</h2>
+                <p>Ask questions and understand your documents</p>
+            </div>
+            <div class="topbar-tag">AI Powered</div>
+        </header>
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>Your documents.<br><span>Understood instantly.</span></h1>
+
+                <p class="welcome-description">
+                    Upload your PDF documents and let AI help you
+                    find answers, understand concepts and extract insights.
+                </p>
+
+                <div class="upload-card" id="uploadCard">
+                    <input type="file" id="fileInput" accept=".pdf" multiple hidden>
+
+                    <div class="upload-icon">↑</div>
+                    <h3>Upload your documents</h3>
+                    <p>Drag and drop PDF files here or</p>
+
+                    <button type="button" id="browseBtn">Browse Files</button>
+        
+                    <span class="file-hint">PDF files only</span>
+                </div>
+
+                <div class="suggestions">
+                    <p>TRY ASKING</p>
+                    <div class="suggestion-grid">
+                        <button class="suggestion-btn">What is this document about?</button>
+                        <button class="suggestion-btn">Summarize the key points</button>
+                        <button class="suggestion-btn">What are the important findings?</button>
+                        <button class="suggestion-btn">Explain this document simply</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+        <footer class="chat-footer">
+
+            <div class="uploaded-status" id="uploadedStatus">
+                <span id="uploadedStatusText">Upload a PDF to get started</span>
+            </div>
+
+            <div class="input-wrapper">
+                <textarea
+                    id="questionInput"
+                    placeholder="Upload a document first, then ask anything..."
+                    rows="1"
+                    disabled
+                ></textarea>
+
+                <button id="sendBtn" disabled title="Send message">
+                    ↑
+                </button>
+            </div>
+
+            <p class="footer-note">
+                DocuMind AI can make mistakes. Verify important information with your documents.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
