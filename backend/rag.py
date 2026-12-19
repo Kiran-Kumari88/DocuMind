@@ -1,4 +1,3 @@
-
 from dotenv import load_dotenv
 from pathlib import Path
 from uuid import UUID
@@ -16,6 +15,9 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CHROMA_PATH = BASE_DIR / "chroma_db"
+
+# Created only once and reused everywhere in this file.
+chroma_client = chromadb.PersistentClient(path=str(CHROMA_PATH))
 
 embedding_model = FastEmbedEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
@@ -95,7 +97,7 @@ def process_pdf(pdf_path, session_id, original_filename=None):
         documents=chunks,
         embedding=embedding_model,
         collection_name=collection_name,
-        persist_directory=str(CHROMA_PATH)
+        client=chroma_client
     )
 
     return len(chunks)
@@ -107,10 +109,8 @@ def ask_question(query, session_id):
 
     collection_name = get_collection_name(session_id)
 
-    client = chromadb.PersistentClient(path=str(CHROMA_PATH))
-
     try:
-        collection = client.get_collection(collection_name)
+        collection = chroma_client.get_collection(collection_name)
     except Exception:
         raise ValueError("Please upload a PDF first.")
 
@@ -118,7 +118,7 @@ def ask_question(query, session_id):
         raise ValueError("Please upload a PDF first.")
 
     vectorstore = Chroma(
-        client=client,
+        client=chroma_client,
         collection_name=collection_name,
         embedding_function=embedding_model
     )
@@ -201,9 +201,7 @@ def ask_question(query, session_id):
 def clear_session(session_id):
     collection_name = get_collection_name(session_id)
 
-    client = chromadb.PersistentClient(path=str(CHROMA_PATH))
-
     try:
-        client.delete_collection(collection_name)
+        chroma_client.delete_collection(collection_name)
     except Exception:
         pass
